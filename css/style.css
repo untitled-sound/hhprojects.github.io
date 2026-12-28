@@ -346,3 +346,73 @@ th { border-bottom: 2px solid var(--chalk); color: var(--chalk); font-weight: 70
 }
 
 .page-head .crumbs { margin: 0 0 1.25rem; font-size: 1rem; }
+
+/* --------------------------------------------------------------------------
+   Gallery
+   A frame is a PNG stretched around the artwork (9-slice via border-image).
+   Each frame is defined once in the gallery page's <style> block.
+   -------------------------------------------------------------------------- */
+.gallery {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: 3rem clamp(1rem, 3vw, 2.5rem);
+}
+.piece { margin: 0; width: 34%; }
+
+/* Scatter: widths and drops repeat in a pattern of six, so any number of pieces
+   looks varied without being tagged. Pieces stay in the flow, so nothing overlaps. */
+.piece:nth-child(6n+1) { width: 34%; }
+.piece:nth-child(6n+2) { width: 24%; margin-top: 4rem; }
+.piece:nth-child(6n+3) { width: 28%; margin-top: 1.5rem; }
+.piece:nth-child(6n+4) { width: 40%; }
+.piece:nth-child(6n+5) { width: 22%; margin-top: 5rem; }
+.piece:nth-child(6n+6) { width: 30%; margin-top: 2.5rem; }
+
+/* Optional overrides on a single piece */
+.piece.w-s { width: 24%; } .piece.w-m { width: 34%; } .piece.w-l { width: 46%; }
+.piece.drop-0 { margin-top: 0; } .piece.drop-1 { margin-top: 2.5rem; } .piece.drop-2 { margin-top: 5rem; }
+
+@media (max-width: 760px) {
+  .gallery { gap: 2.5rem 1.25rem; }
+  .piece, .piece:nth-child(n), .piece.w-s, .piece.w-m, .piece.w-l { width: calc(50% - .625rem); margin-top: 0; }
+  .piece:nth-child(3n+1) { width: 100%; }
+}
+@media (max-width: 480px) {
+  .piece, .piece:nth-child(n), .piece.w-s, .piece.w-m, .piece.w-l { width: 100%; }
+}
+
+.frame {
+  --frame-slice: 0;        /* border thickness inside the PNG, in the PNG's own pixels */
+  --frame-w: 0px;          /* how thick that border is drawn on the page */
+  --mat: 0px;              /* gap between the frame and the artwork */
+  --mat-color: transparent;
+  display: block;
+  padding: var(--mat);
+  background: var(--mat-color);
+  background-clip: padding-box;
+  border: var(--frame-w) solid transparent;
+  border-image-slice: var(--frame-slice);
+  border-image-width: var(--frame-w);
+  border-image-repeat: stretch;
+}
+.frame img, .frame video { display: block; width: 100%; height: auto; background: var(--panel); }
+
+.piece figcaption { margin-top: .75rem; color: var(--ash); font-size: .95rem; }
+.piece figcaption strong { display: block; color: var(--chalk); font-weight: 600; }
+
+/* Sensitive pieces: blurred until the viewer chooses to show them.
+   Blur is the default, so it holds even before the script runs. */
+.piece.sensitive:not(.shown) .frame { overflow: hidden; }
+.piece.sensitive:not(.shown) .frame :is(img, video) { filter: blur(32px); transform: scale(1.12); }
+.piece.sensitive .frame :is(img, video) { transition: filter .25s; }
+
+.reveal-wrap { position: relative; }
+.reveal {
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; place-content: center; justify-items: center; gap: .6rem;
+  padding: 1rem; border: 0; cursor: pointer;
+  background: rgba(29, 29, 28, .45);
+  color: var(--chalk); font: inherit; text-align: center;
+}
+.reveal-note { font-weight: 600; }
+.reveal-act { padding: .35rem .9rem; background: var(--chalk); color: var(--wall); font-weight: 700; }
+.reveal:hover .reveal-act, .reveal:focus-visible .reveal-act { background: var(--paint); }

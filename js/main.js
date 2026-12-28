@@ -50,3 +50,65 @@
 
   byTarget.forEach(function (a, target) { io.observe(target); });
 })();
+
+/* Gallery: sensitive pieces stay blurred until the viewer clicks to show them. */
+(function () {
+  document.querySelectorAll('.piece.sensitive').forEach(function (piece) {
+    var art = piece.querySelector('.frame') || piece.querySelector('img');
+    if (!art) return;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'reveal-wrap';
+    art.parentNode.insertBefore(wrap, art);
+    wrap.appendChild(art);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'reveal';
+    var note = document.createElement('span');
+    note.className = 'reveal-note';
+    note.textContent = piece.getAttribute('data-warning') || 'Sensitive content';
+    var act = document.createElement('span');
+    act.className = 'reveal-act';
+    act.textContent = 'Show';
+    btn.appendChild(note);
+    btn.appendChild(act);
+    wrap.appendChild(btn);
+
+    // Keep the hidden image out of the tab order and stop it opening before it is shown.
+    var link = art.tagName === 'A' ? art : null;
+    if (link) {
+      link.setAttribute('tabindex', '-1');
+      link.addEventListener('click', function (e) {
+        if (!piece.classList.contains('shown')) { e.preventDefault(); btn.click(); }
+      });
+    }
+
+    btn.addEventListener('click', function () {
+      piece.classList.add('shown');
+      if (link) link.removeAttribute('tabindex');
+      btn.remove();
+    });
+  });
+})();
+
+/* Gallery: looping videos play only while on screen, and not at all if the viewer prefers less motion. */
+(function () {
+  var vids = document.querySelectorAll('.piece video');
+  if (!vids.length) return;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vids.forEach(function (v) {
+    v.muted = true;
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); }
+  });
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+      else e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+})();

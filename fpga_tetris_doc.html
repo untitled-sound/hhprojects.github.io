@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPGA Tetris - Hashim Hameed</title>
+    <meta name="description" content="A FPGA implementation of the classic Tetris game.">
+    <meta name="robots" content="noindex"> <!-- Delete this line on a finished project page. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <!-- Spray-paint edge for large stencil type -->
+            <filter id="spray" x="-3%" y="-5%" width="106%" height="112%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="7" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+                <feGaussianBlur in="d" stdDeviation="1.1" result="b"/>
+                <feComponentTransfer in="b"><feFuncA type="linear" slope="2.6" intercept="-0.7"/></feComponentTransfer>
+            </filter>
+            <!-- Same idea, gentler, for small marks -->
+            <filter id="spray-fine" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+                <feGaussianBlur in="d" stdDeviation="0.5" result="b"/>
+                <feComponentTransfer in="b"><feFuncA type="linear" slope="2.2" intercept="-0.5"/></feComponentTransfer>
+            </filter>
+        </defs>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-head">
+        <div class="bar">
+            <a class="mark" href="index.html" aria-label="Hashim Hameed, home">HH</a>
+            <nav aria-label="Primary">
+                <ul class="nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="experience.html">Experience</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="gallery.html">Gallery [Under Construction]</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!--
+            PROJECT DOCUMENTATION TEMPLATE
+            1. Copy this file to project-<slug>.html (for example project-spotlight-cdpr.html).
+            2. Replace everything in [square brackets], and delete any section you don't need.
+               Keep each section's id in step with its entry in the contents list.
+            3. Delete the noindex line in <head> so the page can be found.
+            4. Link it from the matching card in projects.html.
+        -->
+        <div class="page-head">
+            <p class="crumbs"><a href="projects.html">Projects</a> / FPGA Tetris</p>
+            <h1>FPGA Tetris</h1>
+            <p>A FPGA implementation of the classic block game.</p>
+            <div class="doc-links">
+                <a class="link" href="#">Source code</a>
+                <a class="link" href="https://youtube.com/shorts/jHBXJYSG6K8">Demo video</a>
+            </div>
+            <div class="spray-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="content">
+            <!-- <figure class="figure doc-hero">
+                <div class="figure-frame">[Hero image, GIF or video of the finished project]</div>
+            </figure> -->
+
+            <div class="doc">
+                <nav class="toc" aria-label="On this page">
+                    <p>On this page</p>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#diagram">Preliminary Block Diagram</a></li>
+                        <li><a href="#block_diagrams">Detailed Block Diagrams</a></li>
+                    </ul>
+                </nav>
+
+                <article class="doc-body">
+                    <section id="overview">
+                        <h2>Overview</h2>
+                        <p>	This project employs the VGA display protocol in order to replicate the video game of “Tetris”. </p>
+                        <p > The blocks are displayed using bitmaps of which determine which pixels to “activate”, then being generated in-game through use of a random number generator of which will display a piece at the top of the screen based on the value of this LFSR RNG as it corresponds to the numerical assignment of each block’s bitmap. </p>
+                        <p> The generated block associated with a particular shape and color will be represented by means of the respective bitmap’s mentioned “active” pixels/elements within a visual grid array, movement being dictated by the presence of a block’s true bitmap values in each array element given user and game input, the latter being encapsulated by downward movement at regular intervals through a slowed clock rate and collision detection to ensure a block is not presented in an undesired position.</p>
+                        <p> Running in sequence is of iterative logic with the purpose of clearing rows within the grid array, with this and the collision detection logic then making up the bulk of the gameplay and visuals therein. </p>
+                    </section>
+
+                    <section id="diagram">
+                        <h2>Preliminary Block Diagram</h2>
+                        <figure class="figure">
+                            <div class="figure-frame"><img src="fpga_tetris_documentation/preliminary_block_diagram.png" alt="Preliminary Block Diagram"></div>
+                    </section>
+
+                    <section id="block_diagrams">
+                        <h2>Block Diagrams</h2>
+                        <div class="figure-frame"><img src="fpga_tetris_documentation/controller_module_diagram.png" alt="Preliminary Block Diagram"></div>
+
+                        <h3>Controller Module</h3>                        
+                        <p >Determines user input, accounting for prolonged input through the use of state defining FSMs of which ensure multiple instances of a given input are not put through to the output signal. Additional logic ensures right, left, and downward movement are not to occur simultaneously. </p>
+
+                        <div class="figure-frame"><img src="fpga_tetris_documentation/collision_and_grid_module_diagram.png" alt="Preliminary Block Diagram"></div>
+
+                        <h3>Collision Module</h3>                        
+                        <p >Handles the logic of piece movement, evaluating movement permissions based on the array elements highlighted by a given block relative to its pivot point. A block’s position within the array is input given instantiation of the “tetrinoGridCoords” module of which states the row and column of a block’s pivot point given the 4x4 bitmap of the particular block. Additionally calculates/defines the position offset necessary for a given block’s rotation based on movement permissions.</p>
+
+                        <h4>Line Clearing</h4>                        
+                        <p >Parses through rows of the grid array, determining whether all elements in a given row are “active” by verifying non-equivalence to a value of zero, ensuring verified elements are on the same row, and determining if the number of active elements detected are the same as the width of the grid. Given all stated conditions, the eliminated row is deleted by swapping said row with the row visually directly above it and doing so for until reaching the first row.</p>
+
+
+                        <div class="figure-frame"><img src="fpga_tetris_documentation/vidgen_module_diagram.png" alt="Preliminary Block Diagram"></div>
+
+                        
+                        <h3>VidGen Module</h3>                        
+                        <p >Generates game visuals on the basis of block presence within particular grid array elements, with the generation of a particular block and its respective color within a cell outputting a corresponding RGB value to be displayed by VGA control. Additionally handles the display of the block to be used following the current just outside the grid array.</p>
+
+                        
+                        <div class="figure-frame"><img src="fpga_tetris_documentation/tetrisgame_module_diagram.png" alt="Preliminary Block Diagram"></div>
+
+                        <h3>Tetrisgame Module</h3>                        
+                        <p >Consolidates mentioned collision and controller modules to create gameplay loop, with the instantiation of the LFSR RNG being so to randomly generate blocks upon detected collision.</p>
+
+                    </section>
+
+                    <div class="pager">
+                        <a class="link" href="projects.html">Back to all projects</a>
+                        <a class="link" href="contact.html">Get in touch</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-foot">
+        <span>Hashim Hameed. Las Vegas, NV.</span>
+        <a href="mailto:hashimalihameed@gmail.com">hashimalihameed@gmail.com</a>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
