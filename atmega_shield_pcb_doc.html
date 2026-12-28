@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPGA Tetris - Hashim Hameed</title>
+    <meta name="description" content="A FPGA implementation of the classic Tetris game.">
+    <meta name="robots" content="noindex"> <!-- Delete this line on a finished project page. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <!-- Spray-paint edge for large stencil type -->
+            <filter id="spray" x="-3%" y="-5%" width="106%" height="112%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="7" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+                <feGaussianBlur in="d" stdDeviation="1.1" result="b"/>
+                <feComponentTransfer in="b"><feFuncA type="linear" slope="2.6" intercept="-0.7"/></feComponentTransfer>
+            </filter>
+            <!-- Same idea, gentler, for small marks -->
+            <filter id="spray-fine" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+                <feGaussianBlur in="d" stdDeviation="0.5" result="b"/>
+                <feComponentTransfer in="b"><feFuncA type="linear" slope="2.2" intercept="-0.5"/></feComponentTransfer>
+            </filter>
+        </defs>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-head">
+        <div class="bar">
+            <a class="mark" href="index.html" aria-label="Hashim Hameed, home">HH</a>
+            <nav aria-label="Primary">
+                <ul class="nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="experience.html">Experience</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="gallery.html">Gallery [Under Construction]</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!--
+            PROJECT DOCUMENTATION TEMPLATE
+            1. Copy this file to project-<slug>.html (for example project-spotlight-cdpr.html).
+            2. Replace everything in [square brackets], and delete any section you don't need.
+               Keep each section's id in step with its entry in the contents list.
+            3. Delete the noindex line in <head> so the page can be found.
+            4. Link it from the matching card in projects.html.
+        -->
+        <div class="page-head">
+            <p class="crumbs"><a href="projects.html">Projects</a> / Atmega Shield PCB</p>
+            <h1>Atmega Shield PCB</h1>
+            <p>A custom PCB design for an Atmega microcontroller development board.</p>
+            <div class="doc-links">
+                <!-- <a class="link" href="#">Source code</a>
+                <a class="link" href="https://youtube.com/shorts/jHBXJYSG6K8">Demo video</a> -->
+            </div>
+            <div class="spray-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="content">
+            <!-- <figure class="figure doc-hero">
+                <div class="figure-frame">[Hero image, GIF or video of the finished project]</div>
+            </figure> -->
+
+            <div class="doc">
+                <nav class="toc" aria-label="On this page">
+                    <p>On this page</p>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#components">Components</a></li>
+                        <li><a href="#schematics">Schematics</a></li>
+                        <li><a href="#implementation">Implementation & Visualization</a></li>
+                    </ul>
+                </nav>
+
+                <article class="doc-body">
+                    <section id="overview">
+                        <h2>Overview</h2>
+                        <p>	Documented are steps taken to create a custom PCB which adheres to the dimensions and form factor of an Arduino shield for the Atmega328PB microcontroller. </p>
+                        <p> Functions implmented herein include digital output and input through use of LEDs and push buttons respectively, the microcontroller’s analog to digital converter (ADC) through a potentiometer, Serial Peripheral Interface (SPI) in the case of seven segment displays and corresponding shift registers, Pulse Width Modulation (PWM) output in conjunction with servo motors and DC motor drivers, input capture correspondent to an ultrasonic sensor, and I2C as relevant to both an Inertial Measurement Unit (IMU) and OLED display.</p>
+                        <p> Additionally considered are the physical footprint requirements of particular components, with the IMU in particular requiring the fabrication of a custom footprint. </p>
+                    </section>
+
+                    <section id="components">
+                        <h2>Components</h2>
+                        <p> The following components are utilized in the design of the PCB:</p>
+                        <ul>
+                            <li>LEDs</li>
+                            <p> Two LEDs with appropriate resistors (510Ω) connected to PORTD pins 5&6 in reverse logic. </p>
+
+                            <li>Push buttons</li>
+                            <p> Two push buttons working in internal pullup mode connected to PORTD pins 2&3. </p>
+                            
+                            <li>Potentiometer</li>
+                            <p> A 10KΩ Potentiometer with a filter connected to PORTC pin 0. </p>
+
+                            <li>Quad seven-segment display</li>
+                            <p> A Quad 7-SEG display with shift registers with connections as shown in the previously utilized multi-functional shield that will operate in HW SPI mode. </p>
+
+
+                            <li>DC motor driver</li>
+                            <p> A TB6612FNG dual motor driver module interface. A Pololu-713 is used in place of a ROB-14450 </p>
+
+                            <li>Servo motor pinout</li>
+                            <p> Interface to servo motor (connectors only). </p>
+                            
+                            <li>Ultrasonic sensor pinout</li>
+                            <p> Interface with HS_SR04 ultrasonic sensor considerate of T1 capture pin (connectors only). </p>
+
+                            <li>BMI160 Inertial Measurement Unit (IMU)</li>
+                            <p> Custom symbol and footprint for BMI160 sensor module with I2C interface.  </p>
+
+                            <li>I2COLED display</li>
+                            <p> A 128x64 I2C Display module with I2C interface.  </p>
+                        </ul>
+                    </section>
+
+                    <section id="schematics">
+                        <h2>Schematics</h2>
+                        <div class="figure-frame"><img src="atmega_shield_documentation/kicad_schematics.png" alt="Preliminary Block Diagram"></div>
+                        <p> Figure 1: KiCad Schematic</p>
+                        <div class="figure-frame"><img src="atmega_shield_documentation/routed_footprints.png" alt="Preliminary Block Diagram"></div>
+                        <p> Figure 2: Routed Footprint(s)</p>
+                        <div class=""><img src="atmega_shield_documentation/BMI160_symbol.png" alt="Preliminary Block Diagram"></div>
+                        <div class=""><img src="atmega_shield_documentation/BMI160_footprint.png" alt="Preliminary Block Diagram"></div>
+                        <p> Figure 3 & 4: Custom BMI160 Symbol & Footprint</p>
+                    </section>
+
+                    <section id="implementation">
+                        <h2>Implementation & Visualization</h2>
+                        <div class="figure-frame"><img src="atmega_shield_documentation/3d_view_top.png" alt="Preliminary Block Diagram"></div>
+                        <p> Figure 5: PCB 3D View</p>
+                        <div class="figure-frame"><img src="atmega_shield_documentation/3d_view_back_angle.png" alt="Preliminary Block Diagram"></div>
+                        <p> Figure 6 & 7: Alternate PCB 3D View (Back + Angle)</p>
+
+                    </section>
+
+
+                    <div class="pager">
+                        <a class="link" href="projects.html">Back to all projects</a>
+                        <a class="link" href="contact.html">Get in touch</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-foot">
+        <span>Hashim Hameed. Las Vegas, NV.</span>
+        <a href="mailto:hashimalihameed@gmail.com">hashimalihameed@gmail.com</a>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
